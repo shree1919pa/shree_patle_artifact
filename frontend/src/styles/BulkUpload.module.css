@@ -1,0 +1,271 @@
+/* BulkUpload.module.css */
+.container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 2rem 0;
+}
+
+.card {
+  background: white;
+  border-radius: 12px;
+  padding: 2.5rem;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  animation: scaleIn 0.5s ease-out;
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.title {
+  font-size: 1.8rem;
+  color: #5d4037;
+  margin: 0 0 0.5rem 0;
+  font-weight: 700;
+}
+
+.subtitle {
+  color: #8d6e63;
+  font-size: 0.95rem;
+  margin: 0.5rem 0 1.5rem 0;
+}
+
+/* Info Box */
+.infoBox {
+  background: #f3e1cf;
+  border-left: 4px solid #eab07a;
+  padding: 1.5rem;
+  border-radius: 8px;
+  margin-bottom: 2rem;
+}
+
+.infoTitle {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #5d4037;
+  margin: 0 0 1rem 0;
+}
+
+.formatGuide {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.format {
+  background: white;
+  padding: 1rem;
+  border-radius: 6px;
+}
+
+.format strong {
+  display: block;
+  color: #5d4037;
+  margin-bottom: 0.5rem;
+  font-size: 0.9rem;
+}
+
+.codeBlock {
+  background: #f9f5f0;
+  padding: 0.75rem;
+  border-radius: 4px;
+  font-size: 0.8rem;
+  overflow-x: auto;
+  margin: 0;
+  color: #5d4037;
+  border: 1px solid #e0d5cc;
+}
+
+/* Upload Area */
+.uploadArea {
+  margin-bottom: 2rem;
+}
+
+.uploadBox {
+  border: 2px dashed #eab07a;
+  border-radius: 8px;
+  padding: 3rem 2rem;
+  background: linear-gradient(135deg, #faf8f5 0%, #f3e1cf 100%);
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.uploadBox:hover {
+  border-color: #d4924e;
+  background: linear-gradient(135deg, #f3e1cf 0%, #eab07a 100%);
+}
+
+.uploadIcon {
+  font-size: 2.5rem;
+  display: block;
+  margin-bottom: 1rem;
+}
+
+.uploadText {
+  color: #8d6e63;
+  font-size: 1rem;
+  margin: 0;
+  font-weight: 600;
+}
+
+.fileInput {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+  z-index: 10;
+}
+
+.fileSelected {
+  background: #e8f5e9;
+  border: 1px solid #4caf50;
+  padding: 1rem;
+  border-radius: 8px;
+  margin-top: 1rem;
+}
+
+.fileName {
+  color: #2e7d32;
+  margin: 0;
+  font-weight: 600;
+}
+
+/* Progress Bar */
+.progressContainer {
+  margin: 1.5rem 0;
+}
+
+.progressBar {
+  height: 8px;
+  background: #e0d5cc;
+  border-radius: 4px;
+  overflow: hidden;
+  margin-bottom: 0.5rem;
+}
+
+.progressFill {
+  height: 100%;
+  background: linear-gradient(90deg, #eab07a 0%, #d4924e 100%);
+  transition: width 0.3s ease;
+  border-radius: 4px;
+}
+
+.progressText {
+  font-size: 0.9rem;
+  color: #8d6e63;
+  margin: 0;
+  text-align: right;
+  font-weight: 600;
+}
+
+/* Error Message */
+.errorMessage {
+  background-color: #ffebee;
+  border-left: 4px solid #d32f2f;
+  padding: 0.75rem 1rem;
+  border-radius: 4px;
+  color: #c62828;
+  font-size: 0.95rem;
+  margin: 1.5rem 0;
+}
+
+/* Buttons */
+.uploadBtn {
+  width: 100%;
+  padding: 1rem;
+  background: linear-gradient(135deg, #eab07a 0%, #d4924e 100%);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(234, 176, 122, 0.3);
+}
+
+.uploadBtn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(234, 176, 122, 0.4);
+}
+
+.uploadBtn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Tips */
+.tips {
+  background: #f3e1cf;
+  padding: 1.5rem;
+  border-radius: 8px;
+  border-left: 4px solid #eab07a;
+}
+
+.tipsTitle {
+  color: #5d4037;
+  margin: 0 0 0.75rem 0;
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.tipsList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.tipsList li {
+  color: #5d4037;
+  margin-bottom: 0.5rem;
+  font-size: 0.9rem;
+  padding-left: 1.5rem;
+  position: relative;
+}
+
+.tipsList li:before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  color: #eab07a;
+  font-weight: 700;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .container {
+    padding: 1rem;
+  }
+
+  .card {
+    padding: 1.5rem;
+  }
+
+  .title {
+    font-size: 1.5rem;
+  }
+
+  .formatGuide {
+    grid-template-columns: 1fr;
+  }
+
+  .uploadBox {
+    padding: 2rem 1rem;
+  }
+
+  .uploadIcon {
+    font-size: 2rem;
+  }
+}

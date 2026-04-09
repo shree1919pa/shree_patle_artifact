@@ -1,0 +1,72 @@
+[
+  {
+    "name": "Ancient Egyptian Vase",
+    "category": "Pottery",
+    "era": "Ancient",
+    "description": "Beautiful ceramic vase from the 19th Dynasty of Ancient Egypt. Features intricate hieroglyphic inscriptions and traditional blue glaze patterns. Used for storing precious oils and perfumes.",
+    "imageUrl": "https://via.placeholder.com/300?text=Egyptian+Vase"
+  },
+  {
+    "name": "Roman Silver Coin",
+    "category": "Coin",
+    "era": "Ancient",
+    "description": "Silver denarius from the Roman Empire, 1st century AD. Features the portrait of Emperor Augustus on the obverse and an eagle on the reverse. Excellent condition with clear strike.",
+    "imageUrl": "https://via.placeholder.com/300?text=Roman+Coin"
+  },
+  {
+    "name": "Medieval Iron Sword",
+    "category": "Weapon",
+    "era": "Medieval",
+    "description": "Hand-forged iron sword from the High Medieval period (12th century). Features an ornate crossguard and pommel. The blade shows signs of use in historical combat.",
+    "imageUrl": "https://via.placeholder.com/300?text=Medieval+Sword"
+  },
+  {
+    "name": "Renaissance Oil Painting",
+    "category": "Painting",
+    "era": "Renaissance",
+    "description": "Italian Renaissance oil on canvas painting, 16th century. Depicts a religious scene with masterful use of perspective and light. Artist unknown, previously attributed to a follower of Botticelli.",
+    "imageUrl": "https://via.placeholder.com/300?text=Renaissance+Painting"
+  },
+  {
+    "name": "Greek Marble Sculpture",
+    "category": "Sculpture",
+    "era": "Ancient",
+    "description": "Marble sculpture from Classical Greece, 5th century BC. Depicts a nude male athlete in contrapposto stance. Originally polychromatic, traces of paint still visible near the base.",
+    "imageUrl": "https://via.placeholder.com/300?text=Greek+Sculpture"
+  },
+  {
+    "name": "Chinese Porcelain Bowl",
+    "category": "Pottery",
+    "era": "Modern",
+    "description": "Fine porcelain bowl from the Ming Dynasty (14th-17th century). Features blue underglaze decoration with geometric patterns. The interior is glazed white, the exterior shows cobalt blue designs.",
+    "imageUrl": "https://via.placeholder.com/300?text=Porcelain+Bowl"
+  },
+  {
+    "name": "Byzantine Gold Jewelry",
+    "category": "Jewelry",
+    "era": "Medieval",
+    "description": "Gold necklace with semi-precious stones from the Byzantine Empire. Features intricate silverwork with garnets and pearls. Dated to approximately 10th century AD.",
+    "imageUrl": "https://via.placeholder.com/300?text=Byzantine+Jewelry"
+  },
+  {
+    "name": "Sumerian Clay Tablet",
+    "category": "Artifact",
+    "era": "Prehistoric",
+    "description": "Cuneiform clay tablet from ancient Mesopotamia. Contains administrative records from the reign of King Ur-Nammu. One of the oldest written documents in human history.",
+    "imageUrl": "https://via.placeholder.com/300?text=Cuneiform+Tablet"
+  },
+  {
+    "name": "Medieval Tapestry",
+    "category": "Textile",
+    "era": "Medieval",
+    "description": "Hand-woven medieval tapestry from Flanders, 15th century. Depicts hunting scenes with nobles and servants. Made with wool and silk threads, still maintains vibrant colors.",
+    "imageUrl": "https://via.placeholder.com/300?text=Medieval+Tapestry"
+  },
+  {
+    "name": "Neolithic Stone Tool",
+    "category": "Tool",
+    "era": "Prehistoric",
+    "description": "Flint stone tool from the Neolithic period, approximately 8000 years old. Shows evidence of being shaped and used for cutting and scraping. Discovered in Northern Europe.",
+    "imageUrl": "https://via.placeholder.com/300?text=Stone+Tool"
+  }
+]

@@ -11,7 +11,6 @@ const router = express.Router();
 ====================================== */
 router.post("/add", upload.single("image"), async (req, res) => {
   try {
-
     const { name, description, category, era } = req.body;
 
     if (!name || !category || !era) {
@@ -21,7 +20,6 @@ router.post("/add", upload.single("image"), async (req, res) => {
     }
 
     const exists = await Artifact.findOne({ name });
-
     if (exists) {
       return res.status(400).json({
         message: "Artifact already exists"
@@ -49,104 +47,79 @@ router.post("/add", upload.single("image"), async (req, res) => {
 
 
 /* ======================================
-   GET ALL ARTIFACTS (FILTER SUPPORT)
+   GET ALL ARTIFACTS (FILTER)
 ====================================== */
 router.get("/", async (req, res) => {
-
   try {
-
     const { era, category, name } = req.query;
 
     let filter = {};
 
-    if (era) {
-      filter.era = { $regex: era, $options: "i" };
-    }
+    if (era) filter.era = { $regex: era, $options: "i" };
+    if (category) filter.category = { $regex: category, $options: "i" };
+    if (name) filter.name = { $regex: name, $options: "i" };
 
-    if (category) {
-      filter.category = { $regex: category, $options: "i" };
-    }
-
-    if (name) {
-      filter.name = { $regex: name, $options: "i" };
-    }
-
-    const artifacts = await Artifact.find(filter)
-      .sort({ createdAt: -1 });
+    const artifacts = await Artifact.find(filter).sort({ createdAt: -1 });
 
     res.json(artifacts);
 
   } catch (error) {
     res.status(500).json({ message: error.message });
   }
-
 });
 
 
 /* ======================================
-   SEARCH ARTIFACT BY NAME
-   (DATABASE → OLLAMA AI)
+   SEARCH BY NAME (DB → OLLAMA)
 ====================================== */
 router.get("/search", async (req, res) => {
-
   try {
-
     const { name } = req.query;
 
-    if (!name || !name.trim()) {
-      return res.status(400).json({
-        message: "Artifact name is required"
-      });
+    if (!name) {
+      return res.status(400).json({ message: "Name required" });
     }
-
-    /* 1️⃣ SEARCH IN DATABASE */
 
     const artifact = await Artifact.findOne({
       name: { $regex: name, $options: "i" }
     });
 
+    /* ✅ FOUND IN DB */
     if (artifact) {
-
       artifact.searchCount += 1;
       await artifact.save();
 
-      /* Save search history */
-      await SearchHistory.create({
-        artifactName: artifact.name
-      });
+      await SearchHistory.create({ artifactName: artifact.name });
 
       return res.json({
-        name: artifact.name,
-        description: artifact.description,
-        category: artifact.category,
-        era: artifact.era,
-        image: artifact.image,
+        ...artifact._doc,
         aiGenerated: false
       });
-
     }
 
-    /* 2️⃣ OLLAMA AI FALLBACK */
+    /* 🤖 OLLAMA FALLBACK */
+    let aiText = "AI service unavailable";
 
-    const response = await axios.post(
-      "http://localhost:11434/api/generate",
-      {
-        model: "llama3",
-        prompt: `Explain the historical artifact "${name}" in a short museum style description.`,
-        stream: false
-      }
-    );
+    try {
+      const response = await axios.post(
+        "http://localhost:11434/api/generate",
+        {
+          model: "llama3",
+          prompt: `Explain the historical artifact "${name}" in short.`,
+          stream: false
+        }
+      );
 
-    const aiText = response.data.response;
+      aiText = response.data.response;
 
-    /* Save history */
+    } catch (err) {
+      console.error("Ollama error:", err.message);
+    }
 
-    await SearchHistory.create({
-      artifactName: name
-    });
+    await SearchHistory.create({ artifactName: name });
 
     return res.json({
-      name: name,
+      name,
       description: aiText,
       category: "AI Generated",
       era: "Unknown",
@@ -155,52 +128,101 @@ router.get("/search", async (req, res) => {
     });
 
   } catch (error) {
-
-    console.error("Artifact Search Error:", error);
-
-    res.status(500).json({
-      message: "Unable to fetch artifact information"
-    });
-
+    console.error("Search error:", error);
+    res.status(500).json({ message: "Search failed" });
   }
-
 });
 
 
 /* ======================================
-   TOP SEARCHED ARTIFACTS
+   🔥 SEARCH BY IMAGE (UPLOAD / CAMERA)
 ====================================== */
-router.get("/top-searched", async (req, res) => {
-
+router.post("/search-image", upload.single("image"), async (req, res) => {
   try {
 
-    const artifacts = await Artifact.find({
-      searchCount: { $gt: 0 }
-    })
+    if (!req.file) {
+      return res.status(400).json({ message: "Image required" });
+    }
+
+    const imagePath = `/uploads/${req.file.filename}`;
+
+    /* 1️⃣ TRY DB MATCH */
+    let artifact = await Artifact.findOne({ image: imagePath });
+
+    if (artifact) {
+      artifact.searchCount += 1;
+      await artifact.save();
+
+      await SearchHistory.create({ artifactName: artifact.name });
+
+      return res.json({
+        ...artifact._doc,
+        aiGenerated: false
+      });
+    }
+
+    /* 2️⃣ AI IDENTIFICATION */
+    let aiResult = {
+      name: "Unknown Artifact",
+      description: "AI could not identify",
+      category: "Unknown",
+      era: "Unknown"
+    };
+
+    try {
+      const response = await axios.post(
+        "http://localhost:11434/api/generate",
+        {
+          model: "llama3",
+          prompt: "Identify this artifact image and give name, era, category, description.",
+          stream: false
+        }
+      );
+
+      aiResult.description = response.data.response;
+
+    } catch (err) {
+      console.error("Ollama image error:", err.message);
+    }
+
+    await SearchHistory.create({ artifactName: aiResult.name });
+
+    return res.json({
+      ...aiResult,
+      image: imagePath,
+      aiGenerated: true
+    });
+
+  } catch (error) {
+    console.error("Image search error:", error);
+    res.status(500).json({ message: "Image search failed" });
+  }
+});
+
+
+/* ======================================
+   TOP SEARCHED
+====================================== */
+router.get("/top-searched", async (req, res) => {
+  try {
+    const data = await Artifact.find({ searchCount: { $gt: 0 } })
       .sort({ searchCount: -1 })
       .limit(5);
 
-    res.json(artifacts);
+    res.json(data);
 
   } catch (error) {
-
-    res.status(500).json({
-      message: "Server error"
-    });
-
+    res.status(500).json({ message: "Error" });
   }
-
 });
 
 
 /* ======================================
-   UPDATE ARTIFACT (ADMIN)
+   UPDATE
 ====================================== */
 router.put("/:id", upload.single("image"), async (req, res) => {
-
   try {
-
-    const updateData = {
+    let updateData = {
       name: req.body.name,
       description: req.body.description,
       category: req.body.category,
@@ -211,91 +233,67 @@ router.put("/:id", upload.single("image"), async (req, res) => {
       updateData.image = `/uploads/${req.file.filename}`;
     }
 
-    const updatedArtifact = await Artifact.findByIdAndUpdate(
+    const updated = await Artifact.findByIdAndUpdate(
       req.params.id,
       updateData,
       { new: true }
     );
 
-    if (!updatedArtifact) {
-      return res.status(404).json({
-        message: "Artifact not found"
-      });
-    }
-
-    res.json({
-      message: "Artifact updated successfully",
-      artifact: updatedArtifact
-    });
+    res.json(updated);
 
   } catch (error) {
     res.status(500).json({ message: error.message });
   }
-
 });
 
 
 /* ======================================
-   DELETE ARTIFACT
+   DELETE
 ====================================== */
 router.delete("/:id", async (req, res) => {
-
   try {
-
-    const deleted = await Artifact.findByIdAndDelete(req.params.id);
-
-    if (!deleted) {
-      return res.status(404).json({
-        message: "Artifact not found"
-      });
-    }
-
-    res.json({
-      message: "Artifact deleted successfully"
-    });
-
+    await Artifact.findByIdAndDelete(req.params.id);
+    res.json({ message: "Deleted" });
   } catch (error) {
     res.status(500).json({ message: error.message });
   }
-
 });
 
 
 /* ======================================
-   GET ARTIFACT BY ID
+   GET BY ID
 ====================================== */
 router.get("/:id", async (req, res) => {
-
   try {
-
     const artifact = await Artifact.findById(req.params.id);
-
-    if (!artifact) {
-      return res.status(404).json({
-        message: "Artifact not found"
-      });
-    }
-
     res.json(artifact);
-
   } catch (error) {
     res.status(500).json({ message: error.message });
   }
-
 });
 
 
-const { translateText } = require("../services/ollamaService");
-
+/* ======================================
+   TRANSLATE (OLLAMA)
+====================================== */
 router.post("/translate", async (req, res) => {
   try {
     const { text, language } = req.body;
 
-    const translated = await translateText(text, language);
+    const response = await axios.post(
+      "http://localhost:11434/api/generate",
+      {
+        model: "llama3",
+        prompt: `Translate this into ${language}: ${text}`,
+        stream: false
+      }
+    );
 
-    res.json({ translated });
+    res.json({ translated: response.data.response });
+
   } catch (err) {
-    res.status(500).json({ message: "Translation failed" });
+    console.error("Translate error:", err.message);
+    res.json({ translated: text }); // fallback
   }
 });
 

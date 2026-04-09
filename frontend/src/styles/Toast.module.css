@@ -1,0 +1,155 @@
+/* Toast.module.css */
+.toast {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  background: white;
+  border-radius: 8px;
+  padding: 1rem 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+  z-index: 2000;
+  animation: slideInRight 0.4s ease;
+  border-left: 4px solid;
+  max-width: 400px;
+  word-break: break-word;
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(100px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideOutRight {
+  from {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateX(100px);
+  }
+}
+
+/* Toast Types */
+.toast.success {
+  border-left-color: #4caf50;
+  background: linear-gradient(135deg, #f1f8e9 0%, #e8f5e9 100%);
+}
+
+.toast.error {
+  border-left-color: #d32f2f;
+  background: linear-gradient(135deg, #ffebee 0%, #ffe0e0 100%);
+}
+
+.toast.warning {
+  border-left-color: #ff9800;
+  background: linear-gradient(135deg, #fff3e0 0%, #ffe0b2 100%);
+}
+
+.toast.info {
+  border-left-color: #2196f3;
+  background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+}
+
+.icon {
+  font-size: 1.3rem;
+  font-weight: 700;
+  min-width: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.toast.success .icon {
+  color: #4caf50;
+}
+
+.toast.error .icon {
+  color: #d32f2f;
+}
+
+.toast.warning .icon {
+  color: #ff9800;
+}
+
+.toast.info .icon {
+  color: #2196f3;
+}
+
+.message {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #333;
+  flex: 1;
+}
+
+.toast.success .message {
+  color: #2e7d32;
+}
+
+.toast.error .message {
+  color: #c62828;
+}
+
+.toast.warning .message {
+  color: #e65100;
+}
+
+.toast.info .message {
+  color: #1565c0;
+}
+
+.close {
+  background: transparent;
+  border: none;
+  font-size: 1.2rem;
+  cursor: pointer;
+  color: #999;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  min-width: 24px;
+}
+
+.close:hover {
+  color: #333;
+}
+
+.toast.success .close:hover {
+  color: #2e7d32;
+}
+
+.toast.error .close:hover {
+  color: #c62828;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .toast {
+    bottom: 1rem;
+    right: 1rem;
+    left: 1rem;
+    max-width: none;
+    font-size: 0.9rem;
+  }
+
+  .icon {
+    min-width: 20px;
+  }
+
+  .message {
+    font-size: 0.9rem;
+  }
+}

@@ -1,0 +1,293 @@
+/* ========================================
+   Feedback Form Styling
+   ======================================== */
+
+.feedbackContainer {
+  background: linear-gradient(135deg, #fff9f5 0%, #fffbf7 100%);
+  border: 2px solid #eab07a;
+  border-radius: 16px;
+  padding: 28px;
+  margin-top: 32px;
+  box-shadow: 0 8px 24px rgba(234, 176, 122, 0.15);
+  max-width: 100%;
+}
+
+.title {
+  margin: 0 0 24px 0;
+  color: #5d4037;
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.3px;
+}
+
+/* ========================================
+   Messages (Success/Error)
+   ======================================== */
+
+.successMessage {
+  background-color: #d4edda;
+  border: 1px solid #c3e6cb;
+  border-radius: 8px;
+  padding: 12px 16px;
+  color: #155724;
+  margin-bottom: 16px;
+  font-weight: 500;
+  animation: slideDown 0.3s ease-out;
+}
+
+.errorMessage {
+  background-color: #f8d7da;
+  border: 1px solid #f5c6cb;
+  border-radius: 8px;
+  padding: 12px 16px;
+  color: #721c24;
+  margin-bottom: 16px;
+  font-weight: 500;
+  animation: slideDown 0.3s ease-out;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ========================================
+   Form Structure
+   ======================================== */
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.formGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.label {
+  font-weight: 600;
+  color: #5d4037;
+  font-size: 0.95rem;
+  letter-spacing: -0.2px;
+}
+
+/* ========================================
+   Input Field
+   ======================================== */
+
+.input {
+  border: 2px solid #e8d4c4;
+  border-radius: 10px;
+  padding: 12px 16px;
+  font-size: 0.95rem;
+  color: #5d4037;
+  background-color: #ffffff;
+  transition: all 0.3s ease;
+  font-family: inherit;
+}
+
+.input:focus {
+  outline: none;
+  border-color: #eab07a;
+  box-shadow: 0 0 0 3px rgba(234, 176, 122, 0.1);
+  background-color: #fffbf7;
+}
+
+.input:disabled {
+  background-color: #f5f5f5;
+  color: #999;
+  cursor: not-allowed;
+}
+
+.input::placeholder {
+  color: #b39b8c;
+}
+
+/* ========================================
+   Rating Stars
+   ======================================== */
+
+.ratingContainer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.star {
+  background: none;
+  border: none;
+  font-size: 2.2rem;
+  cursor: pointer;
+  color: #e0e0e0;
+  transition: all 0.2s ease;
+  padding: 4px;
+  line-height: 1;
+}
+
+.star:hover {
+  transform: scale(1.15);
+  color: #ffd700;
+}
+
+.star.active {
+  color: #ffa726;
+  text-shadow: 0 0 8px rgba(255, 167, 38, 0.4);
+}
+
+.star:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.ratingText {
+  color: #8d6e63;
+  font-size: 0.9rem;
+  font-weight: 500;
+  margin-left: 8px;
+}
+
+/* ========================================
+   Textarea
+   ======================================== */
+
+.textarea {
+  border: 2px solid #e8d4c4;
+  border-radius: 10px;
+  padding: 14px 16px;
+  font-size: 0.95rem;
+  color: #5d4037;
+  background-color: #ffffff;
+  font-family: inherit;
+  resize: vertical;
+  transition: all 0.3s ease;
+  line-height: 1.5;
+}
+
+.textarea:focus {
+  outline: none;
+  border-color: #eab07a;
+  box-shadow: 0 0 0 3px rgba(234, 176, 122, 0.1);
+  background-color: #fffbf7;
+}
+
+.textarea:disabled {
+  background-color: #f5f5f5;
+  color: #999;
+  cursor: not-allowed;
+}
+
+.textarea::placeholder {
+  color: #b39b8c;
+}
+
+.charCount {
+  font-size: 0.8rem;
+  color: #8d6e63;
+  text-align: right;
+}
+
+/* ========================================
+   Submit Button
+   ======================================== */
+
+.submitBtn {
+  background: linear-gradient(135deg, #eab07a 0%, #d89f68 100%);
+  color: #ffffff;
+  border: none;
+  border-radius: 10px;
+  padding: 14px 24px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(234, 176, 122, 0.3);
+  letter-spacing: 0.3px;
+}
+
+.submitBtn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(234, 176, 122, 0.4);
+  background: linear-gradient(135deg, #d89f68 0%, #c89058 100%);
+}
+
+.submitBtn:active:not(:disabled) {
+  transform: translateY(0);
+  box-shadow: 0 2px 8px rgba(234, 176, 122, 0.3);
+}
+
+.submitBtn:disabled {
+  background: linear-gradient(135deg, #ccc 0%, #aaa 100%);
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+/* ========================================
+   Responsive Design
+   ======================================== */
+
+@media (max-width: 768px) {
+  .feedbackContainer {
+    padding: 20px;
+    margin-top: 24px;
+  }
+
+  .title {
+    font-size: 1.25rem;
+    margin-bottom: 20px;
+  }
+
+  .star {
+    font-size: 1.8rem;
+  }
+
+  .ratingText {
+    font-size: 0.85rem;
+  }
+
+  .submitBtn {
+    padding: 12px 20px;
+    font-size: 0.95rem;
+  }
+
+  .textarea {
+    font-size: 0.9rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .feedbackContainer {
+    padding: 16px;
+    border-radius: 12px;
+  }
+
+  .title {
+    font-size: 1.1rem;
+  }
+
+  .form {
+    gap: 16px;
+  }
+
+  .star {
+    font-size: 1.6rem;
+    padding: 2px;
+  }
+
+  .ratingContainer {
+    gap: 4px;
+  }
+
+  .ratingText {
+    font-size: 0.75rem;
+    margin-left: 4px;
+  }
+}

@@ -1,49 +1,58 @@
 import { useState } from "react";
 import axios from "axios";
+import Sidebar from "../../components/Sidebar";
+import { useTranslation } from "react-i18next";
 
 function SearchByName() {
   const [name, setName] = useState("");
   const [result, setResult] = useState(null);
   const [originalResult, setOriginalResult] = useState(null);
   const [error, setError] = useState("");
+  const [busy, setBusy] = useState(false);
+  const { t } = useTranslation();
 
-  const [menuOpen, setMenuOpen] = useState(false);
-  const [showLang, setShowLang] = useState(false);
+  const handleSearch = async () => {
+    if (!name.trim()) {
+      setError(t("Please enter artifact name"));
+      return;
+    }
+
+    setError("");
+    setBusy(true);
+    setResult(null);
+    try {
+      const res = await axios.get(`http://localhost:5000/api/artifacts/search`, {
+        params: { name }
+      });
+      setResult(res.data);
+      setOriginalResult(res.data);
+
+      // Save to history
+      await axios.post("http://localhost:5000/api/history", {
+        artifactId: res.data._id,
+        artifactName: res.data.name,
+        action: "search"
+      }, {
+        headers: {
+          Authorization: `Bearer ${localStorage.getItem("token")}`
+        }
+      });
+    } catch (err) {
+      if (err.response?.status === 404) {
+        setError(t("Artifact not found"));
+      } else {
+        setError(t("Search failed"));
+      }
+    } finally {
+      setBusy(false);
+    }
+  };
 
   const [language, setLanguage] = useState("en-US");
   const [isSpeaking, setIsSpeaking] = useState(false);
 
-  /* ======================
-     SEARCH
-  ====================== */
-  const handleSearch = async () => {
-    try {
-      setError("");
-      setResult(null);
-
-      if (!name.trim()) {
-        setError("Please enter artifact name");
-        return;
-      }
-
-      const res = await axios.get(
-        `http://localhost:5000/api/artifacts/search?name=${name}`
-      );
-
-      setResult(res.data);
-      setOriginalResult(res.data); // save original
-
-    } catch (err) {
-      setError("Artifact not found");
-    }
-  };
-
-  /* ======================
-     🌐 TRANSLATION
-  ====================== */
   const translateResult = async (langName, langCode) => {
     if (!originalResult) return;
-
     setLanguage(langCode);
 
     if (langName === "English") {
@@ -52,167 +61,80 @@ function SearchByName() {
     }
 
     try {
-      const res = await axios.post(
-        "http://localhost:5000/api/artifacts/translate",
-        {
-          text: originalResult.description,
-          language: langName
-        }
-      );
-
-      setResult({
-        ...originalResult,
-        description: res.data.translated
+      const res = await axios.post("http://localhost:5000/api/artifacts/translate", {
+        text: originalResult.description,
+        language: langName
       });
-
-    } catch (err) {
-      console.log("Translation failed");
+      setResult({ ...originalResult, description: res.data.translated });
+    } catch {
+      setError(t("Translation failed"));
     }
   };
 
-  /* ======================
-     🎤 VOICE
-  ====================== */
   const toggleVoice = () => {
     if (!result) return;
 
     if (isSpeaking) {
       window.speechSynthesis.cancel();
       setIsSpeaking(false);
-    } else {
-      const text = `
-        ${result.name}.
-        Category: ${result.category}.
-        Era: ${result.era}.
-        ${result.description}
-      `;
-
-      const speech = new SpeechSynthesisUtterance(text);
-      speech.lang = language;
-
-      speech.onend = () => setIsSpeaking(false);
-
-      window.speechSynthesis.speak(speech);
-      setIsSpeaking(true);
+      return;
     }
+
+    const text = `${result.name}. ${t("Category")}: ${result.category}. ${t("Era")}: ${result.era}. ${result.description}`;
+    const synth = new SpeechSynthesisUtterance(text);
+    synth.lang = language;
+    synth.onend = () => setIsSpeaking(false);
+    window.speechSynthesis.speak(synth);
+    setIsSpeaking(true);
   };
+
+  const [sidebarOpen, setSidebarOpen] = useState(false);
 
   return (
     <div style={container}>
-
-      {/* ☰ MENU */}
-      <div style={menuIcon} onClick={() => setMenuOpen(true)}>
-        ☰
+      <div style={transientBar}>
+        <button style={hamburger} onClick={() => setSidebarOpen(true)}>☰</button>
+        <h2 style={pageTitle}>{t("Search Artifact by Name")}</h2>
       </div>
 
-      {/* SIDEBAR */}
-      <div style={{
-        ...sidebar,
-        right: menuOpen ? "0" : "-260px"
-      }}>
-        <h3>Settings</h3>
+      <Sidebar isOpen={sidebarOpen} closeSidebar={() => setSidebarOpen(false)} />
 
-        {/* 🌐 LANGUAGE */}
-        <button
-          style={menuBtn}
-          onClick={() => setShowLang(!showLang)}
-        >
-          🌐 Language
-        </button>
-
-        {showLang && (
-          <div style={langBox}>
-
-            <button
-              style={langBtn}
-              onClick={() => translateResult("English", "en-US")}
-            >
-              🇺🇸 English
-            </button>
-
-            <button
-              style={langBtn}
-              onClick={() => translateResult("Hindi", "hi-IN")}
-            >
-              🇮🇳 Hindi
-            </button>
-
-            <button
-              style={langBtn}
-              onClick={() => translateResult("Marathi", "mr-IN")}
-            >
-              🇮🇳 Marathi
-            </button>
-
-          </div>
-        )}
-
-        {/* 🎤 VOICE */}
-        <button
-          style={menuBtn}
-          onClick={() => {
-            toggleVoice();
-            setMenuOpen(false);
-          }}
-        >
-          {isSpeaking ? "⛔ Stop Voice" : "🎤 Start Voice"}
-        </button>
-
-        {/* HELP */}
-        <button style={menuBtn}>❓ Help</button>
-
-        {/* CLOSE */}
-        <button style={closeBtn} onClick={() => setMenuOpen(false)}>
-          Close
-        </button>
-      </div>
-
-      <h2>🔍 Search Artifact by Name</h2>
-
-      {/* SEARCH BOX */}
-      <div style={searchBox}>
+      <div style={searchCard}>
         <input
           style={input}
-          type="text"
-          placeholder="Enter artifact name..."
           value={name}
           onChange={(e) => setName(e.target.value)}
+          placeholder={t("Type artefact name...")}
         />
-
-        <button style={btn} onClick={handleSearch}>
-          Search
+        <button style={searchBtn} onClick={handleSearch} disabled={busy}>
+          {busy ? t("Searching...") : t("Search")}
         </button>
       </div>
 
-      {error && <p style={errorText}>{error}</p>}
+      {error && <div style={errorText}>{error}</div>}
 
-      {/* RESULT */}
       {result && result.name && (
         <div style={resultContainer}>
-
-          {/* IMAGE */}
           {result.image && (
             <img
-              src={`http://localhost:5000${result.image}`}
+              src={result.image.startsWith("http") ? result.image : `http://localhost:5000${result.image}`}
               alt={result.name}
               style={resultImage}
             />
           )}
-
-          {/* DETAILS */}
           <div style={resultDetails}>
-            <h2>{result.name}</h2>
-
-            <p><b>Category:</b> {result.category}</p>
-            <p><b>Era:</b> {result.era}</p>
-
+            <h3>{result.name}</h3>
+            <span style={badge}>AI TAG</span>
+            <p><strong>{t("Category")}:</strong> {result.category}</p>
+            <p><strong>{t("Era")}:</strong> {result.era}</p>
             <p>{result.description}</p>
-
-            {result.aiGenerated && (
-              <p style={{ color: "green" }}>
-                🤖 AI Generated Information
-              </p>
-            )}
+            <div style={actionRow}>
+              <button style={translationBtn} onClick={() => translateResult("English", "en-US")}>{t("English")}</button>
+              <button style={translationBtn} onClick={() => translateResult("French", "fr-FR")}>{t("French")}</button>
+              <button style={translationBtn} onClick={() => translateResult("Spanish", "es-ES")}>{t("Spanish")}</button>
+              <button style={translationBtn} onClick={() => translateResult("Hindi", "hi-IN")}>{t("Hindi")}</button>
+              <button style={voiceBtn} onClick={toggleVoice}>{isSpeaking ? t("Stop Voice") : t("Voice Read")}</button>
+            </div>
           </div>
         </div>
       )}
@@ -222,112 +144,124 @@ function SearchByName() {
 
 export default SearchByName;
 
-//////////////////////////////////////////////////
-// STYLES
-//////////////////////////////////////////////////
-
 const container = {
-  padding: "40px",
-  background: "#f3e1cf",
   minHeight: "100vh",
-  textAlign: "center"
+  padding: "24px",
+  background: "linear-gradient(135deg, #f8ede4 0%, #f3e1cf 100%)"
 };
 
-const menuIcon = {
-  position: "absolute",
-  top: "20px",
-  right: "20px",
-  fontSize: "28px",
-  cursor: "pointer"
+const transientBar = {
+  display: "flex",
+  alignItems: "center",
+  gap: "14px",
+  marginBottom: "20px"
 };
 
-const sidebar = {
-  position: "fixed",
-  top: 0,
-  right: 0,
-  width: "260px",
-  height: "100%",
+const pageTitle = {
+  margin: 0,
+  color: "#5b3a29"
+};
+
+const hamburger = {
+  border: "none",
   background: "#eab07a",
-  padding: "20px",
-  transition: "0.3s",
-  zIndex: 1000
-};
-
-const menuBtn = {
-  width: "100%",
-  padding: "12px",
-  marginBottom: "10px",
-  borderRadius: "20px",
-  border: "none",
-  background: "#fff",
+  borderRadius: "12px",
+  color: "#fff",
+  fontSize: "1.2rem",
+  padding: "10px 12px",
   cursor: "pointer"
 };
 
-const closeBtn = {
-  ...menuBtn,
-  background: "#444",
-  color: "#fff"
-};
-
-const langBox = {
-  marginBottom: "10px"
-};
-
-const langBtn = {
-  width: "100%",
-  padding: "10px",
-  marginBottom: "5px",
-  borderRadius: "10px",
-  border: "none",
+const searchCard = {
+  maxWidth: "720px",
+  margin: "0 auto 20px",
+  display: "flex",
+  gap: "10px",
   background: "#fff",
-  cursor: "pointer"
-};
-
-const searchBox = {
-  marginTop: "20px"
+  borderRadius: "16px",
+  padding: "16px",
+  boxShadow: "0 10px 30px rgba(82, 46, 16, 0.12)"
 };
 
 const input = {
-  padding: "12px",
-  width: "250px",
-  marginRight: "10px",
-  borderRadius: "8px",
-  border: "1px solid #ccc"
+  flex: 1,
+  padding: "12px 14px",
+  border: "1px solid #d8bda8",
+  borderRadius: "14px",
+  fontSize: "1rem"
 };
 
-const btn = {
-  padding: "12px 20px",
-  borderRadius: "20px",
+const searchBtn = {
   border: "none",
+  borderRadius: "14px",
+  padding: "12px 18px",
+  color: "#fff",
   background: "#eab07a",
-  cursor: "pointer"
+  cursor: "pointer",
+  boxShadow: "0 8px 16px rgba(0,0,0,0.15)",
+  fontWeight: "600"
 };
 
 const errorText = {
-  color: "red",
-  marginTop: "10px"
+  color: "#a32f26",
+  margin: "10px auto",
+  maxWidth: "720px"
 };
 
 const resultContainer = {
-  display: "flex",
-  gap: "30px",
-  marginTop: "30px",
-  background: "#fff",
-  padding: "20px",
-  borderRadius: "12px",
   maxWidth: "900px",
-  marginInline: "auto",
-  alignItems: "center"
+  margin: "0 auto",
+  background: "#fff",
+  borderRadius: "18px",
+  boxShadow: "0 10px 30px rgba(0,0,0,0.1)",
+  display: "flex",
+  overflow: "hidden",
+  transition: "transform 0.25s ease",
+  transform: "translateY(0)",
+  animation: "fadeIn 0.35s ease-in"
 };
 
 const resultImage = {
-  width: "250px",
-  height: "250px",
+  width: "320px",
+  height: "320px",
   objectFit: "cover",
-  borderRadius: "10px"
+  borderRadius: "0 18px 18px 0"
 };
 
 const resultDetails = {
-  textAlign: "left",
-  flex: 1
+  padding: "22px",
+  textAlign: "left"
+};
+
+const badge = {
+  display: "inline-block",
+  background: "#eab07a",
+  color: "#5b3a29",
+  borderRadius: "999px",
+  padding: "6px 12px",
+  fontSize: "0.75rem",
+  fontWeight: 700,
+  marginTop: "0.6rem"
+};
+
+const actionRow = {
+  display: "flex",
+  flexWrap: "wrap",
+  gap: "8px",
+  marginTop: "14px"
+};
+
+const translationBtn = {
+  border: "1px solid #d8bda8",
+  borderRadius: "12px",
+  background: "#fff",
+  padding: "8px 10px",
+  cursor: "pointer"
+};
+
+const voiceBtn = {
+  ...translationBtn,
+  background: "#eab07a",
+  color: "#5b3a29",
+  border: "none"
 };

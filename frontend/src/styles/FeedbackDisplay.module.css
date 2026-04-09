@@ -1,0 +1,439 @@
+/* ========================================
+   Feedback Display Container
+   ======================================== */
+
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.title {
+  margin: 0;
+  font-size: 1.6rem;
+  color: #5d4037;
+  font-weight: 700;
+  letter-spacing: -0.3px;
+}
+
+/* ========================================
+   Statistics Section
+   ======================================== */
+
+.statsContainer {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+}
+
+.statCard {
+  background: linear-gradient(135deg, #eab07a 0%, #d89f68 100%);
+  border-radius: 14px;
+  padding: 20px;
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(234, 176, 122, 0.3);
+  text-align: center;
+}
+
+.statValue {
+  font-size: 2.2rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.statLabel {
+  font-size: 0.9rem;
+  opacity: 0.95;
+  letter-spacing: 0.3px;
+}
+
+/* ========================================
+   Error Message
+   ======================================== */
+
+.errorMessage {
+  background-color: #f8d7da;
+  border: 1px solid #f5c6cb;
+  border-radius: 8px;
+  padding: 14px 16px;
+  color: #721c24;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 500;
+}
+
+.retryBtn {
+  background-color: #721c24;
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  padding: 6px 12px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.retryBtn:hover {
+  background-color: #5a1620;
+}
+
+/* ========================================
+   Controls (Search & Sort)
+   ======================================== */
+
+.controls {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.searchInput {
+  flex: 1;
+  min-width: 200px;
+  border: 2px solid #e8d4c4;
+  border-radius: 10px;
+  padding: 12px 16px;
+  font-size: 0.95rem;
+  color: #5d4037;
+  background-color: #ffffff;
+  transition: all 0.3s ease;
+  font-family: inherit;
+}
+
+.searchInput:focus {
+  outline: none;
+  border-color: #eab07a;
+  box-shadow: 0 0 0 3px rgba(234, 176, 122, 0.1);
+}
+
+.searchInput::placeholder {
+  color: #b39b8c;
+}
+
+.sortSelect {
+  min-width: 160px;
+  border: 2px solid #e8d4c4;
+  border-radius: 10px;
+  padding: 12px 14px;
+  font-size: 0.95rem;
+  color: #5d4037;
+  background-color: #ffffff;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-family: inherit;
+}
+
+.sortSelect:focus {
+  outline: none;
+  border-color: #eab07a;
+  box-shadow: 0 0 0 3px rgba(234, 176, 122, 0.1);
+}
+
+.refreshBtn {
+  background: linear-gradient(135deg, #eab07a 0%, #d89f68 100%);
+  color: #ffffff;
+  border: none;
+  border-radius: 10px;
+  padding: 12px 20px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(234, 176, 122, 0.2);
+}
+
+.refreshBtn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(234, 176, 122, 0.3);
+}
+
+/* ========================================
+   Loading & Empty States
+   ======================================== */
+
+.loadingContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 20px;
+  gap: 16px;
+}
+
+.spinner {
+  width: 40px;
+  height: 40px;
+  border: 4px solid #e8d4c4;
+  border-top-color: #eab07a;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.emptyState {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 20px;
+  background: linear-gradient(135deg, #fff9f5 0%, #fffbf7 100%);
+  border: 2px dashed #e8d4c4;
+  border-radius: 14px;
+  gap: 16px;
+}
+
+.emptyIcon {
+  font-size: 3.5rem;
+}
+
+.emptyText {
+  color: #8d6e63;
+  font-size: 1rem;
+  text-align: center;
+  max-width: 400px;
+  margin: 0;
+}
+
+/* ========================================
+   Feedback List
+   ======================================== */
+
+.feedbackList {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* ========================================
+   Feedback Item
+   ======================================== */
+
+.feedbackItem {
+  background: #ffffff;
+  border: 2px solid #f0e6d8;
+  border-radius: 12px;
+  padding: 20px;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.feedbackItem:hover {
+  border-color: #eab07a;
+  box-shadow: 0 8px 20px rgba(234, 176, 122, 0.15);
+  transform: translateY(-2px);
+}
+
+.itemHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 12px;
+}
+
+.artifactInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+}
+
+.artifactName {
+  margin: 0;
+  font-size: 1.1rem;
+  color: #5d4037;
+  font-weight: 700;
+}
+
+.userName {
+  font-size: 0.85rem;
+  color: #8d6e63;
+}
+
+.deleteBtn {
+  background: none;
+  border: none;
+  font-size: 1.4rem;
+  cursor: pointer;
+  padding: 4px;
+  transition: all 0.2s ease;
+  opacity: 0.6;
+}
+
+.deleteBtn:hover {
+  opacity: 1;
+  transform: scale(1.1);
+}
+
+/* ========================================
+   Rating Section
+   ======================================== */
+
+.ratingSection {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 12px 0;
+}
+
+.stars {
+  font-size: 1.3rem;
+  letter-spacing: -2px;
+  color: #ffa726;
+}
+
+.ratingCount {
+  font-size: 0.9rem;
+  color: #8d6e63;
+  font-weight: 600;
+}
+
+/* ========================================
+   Feedback Text & Date
+   ======================================== */
+
+.feedbackText {
+  margin: 12px 0;
+  color: #6b533d;
+  line-height: 1.6;
+  font-size: 0.95rem;
+}
+
+.date {
+  font-size: 0.8rem;
+  color: #b39b8c;
+}
+
+/* ========================================
+   Delete Confirmation
+   ======================================== */
+
+.confirmDelete {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid #e8d4c4;
+  background-color: #fff9f5;
+  border-radius: 8px;
+  padding: 14px;
+}
+
+.confirmDelete p {
+  margin: 0 0 12px 0;
+  color: #5d4037;
+  font-weight: 500;
+}
+
+.confirmButtons {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+}
+
+.confirmDeleteBtn {
+  background-color: #d32f2f;
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  padding: 8px 16px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.confirmDeleteBtn:hover {
+  background-color: #b71c1c;
+}
+
+.cancelDeleteBtn {
+  background-color: #e8d4c4;
+  color: #5d4037;
+  border: none;
+  border-radius: 6px;
+  padding: 8px 16px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.cancelDeleteBtn:hover {
+  background-color: #d4bfb0;
+}
+
+/* ========================================
+   Responsive Design
+   ======================================== */
+
+@media (max-width: 768px) {
+  .statsContainer {
+    grid-template-columns: 1fr;
+  }
+
+  .controls {
+    flex-direction: column;
+  }
+
+  .searchInput,
+  .sortSelect,
+  .refreshBtn {
+    width: 100%;
+  }
+
+  .feedbackItem {
+    padding: 16px;
+  }
+
+  .itemHeader {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .deleteBtn {
+    align-self: flex-end;
+  }
+
+  .artifactName {
+    font-size: 1rem;
+  }
+
+  .ratingSection {
+    gap: 8px;
+  }
+
+  .stars {
+    font-size: 1.1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .title {
+    font-size: 1.4rem;
+  }
+
+  .statValue {
+    font-size: 1.8rem;
+  }
+
+  .statLabel {
+    font-size: 0.8rem;
+  }
+
+  .feedbackText {
+    font-size: 0.9rem;
+  }
+
+  .confirmButtons {
+    gap: 6px;
+  }
+
+  .confirmDeleteBtn,
+  .cancelDeleteBtn {
+    padding: 6px 12px;
+    font-size: 0.85rem;
+  }
+}
