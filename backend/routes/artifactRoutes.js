@@ -272,29 +272,39 @@ router.get("/:id", async (req, res) => {
   }
 });
 
-
 /* ======================================
-   TRANSLATE (OLLAMA)
+   TRANSLATE
 ====================================== */
 router.post("/translate", async (req, res) => {
+
+  const { text, language } = req.body;
+
   try {
-    const { text, language } = req.body;
 
     const response = await axios.post(
       "http://localhost:11434/api/generate",
       {
         model: "llama3",
-        prompt: `Translate this into ${language}: ${text}`,
+        prompt: `Translate the following text into ${language}:
+
+${text}`,
         stream: false
       }
     );
 
-    res.json({ translated: response.data.response });
+    res.json({
+      translated: response.data.response
+    });
 
   } catch (err) {
-    console.error("Translate error:", err.message);
-    res.json({ translated: text }); // fallback
-  }
-});
 
+    console.error("Translate error:", err.message);
+
+    res.json({
+      translated: text // fallback original text
+    });
+
+  }
+
+});
 module.exports = router;
